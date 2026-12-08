@@ -97,6 +97,10 @@ jobs:
           if-no-files-found: error
           retention-days: 1
           overwrite: true
+      # artifact can be briefly "not found" straight after upload
+      - name: Wait for test log artifact
+        if: ${{ inputs.aws-role-arn-to-assume && inputs.s3-bucket }}
+        run: sleep 2
       - name: Upload test log to S3
         if: ${{ inputs.aws-role-arn-to-assume && inputs.s3-bucket }}
         uses: GeoNet/Actions/.github/actions/copy-to-s3@main
